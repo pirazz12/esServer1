@@ -1,0 +1,45 @@
+services:
+  authserver:
+    build:
+      context: .
+      dockerfile: ./backend/AUTHserver/Dockerfile
+    container_name: authserver
+    ports:
+      - "3500:3500"
+
+  dataservice:
+    build:
+      context: .
+      dockerfile: ./backend/dataService/Dockerfile
+    container_name: dataservice
+    ports:
+      - "3003:3003"
+
+  fbiservice:
+    build:
+      context: .
+      dockerfile: ./backend/fbiService/Dockerfile
+    container_name: fbiservice
+    ports:
+      - "3002:3002"
+
+  service:
+    build:
+      context: .
+      dockerfile: ./backend/service/Dockerfile
+    container_name: service
+    ports:
+      - "3000:3000"
+
+  gateway:
+    build:
+      context: .
+      dockerfile: ./backend/gateway/Dockerfile
+    container_name: gateway
+    ports:
+      - "4000:4000"
+    depends_on:
+      - authserver
+      - dataservice
+      - fbiservice
+      - service
